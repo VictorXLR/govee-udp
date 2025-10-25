@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Govee Light Controller</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Govee Light Controller</h1>
+    <div class="device-info">
+      <p>Controlling Govee lights via <span id="device-ip">UDP Broadcast</span></p>
+    </div>
+
+    <div class="control-section">
+      <h2>Power</h2>
+      <div class="power-controls">
+        <button id="btn-on" class="btn btn-on">Turn On</button>
+        <button id="btn-off" class="btn btn-off">Turn Off</button>
+      </div>
+    </div>
+
+    <div class="control-section">
+      <h2>Brightness</h2>
+      <div class="brightness-controls">
+        <input type="range" id="brightness-slider" min="1" max="100" value="50">
+        <span id="brightness-value">50%</span>
+      </div>
+    </div>
+
+    <div class="control-section">
+      <h2>Color</h2>
+      <div class="color-controls">
+        <input type="color" id="color-picker" value="#ffffff">
+        <div class="preset-colors">
+          <button class="color-preset" data-color="#FF0000" style="background-color: #FF0000;"></button>
+          <button class="color-preset" data-color="#00FF00" style="background-color: #00FF00;"></button>
+          <button class="color-preset" data-color="#0000FF" style="background-color: #0000FF;"></button>
+          <button class="color-preset" data-color="#FFFF00" style="background-color: #FFFF00;"></button>
+          <button class="color-preset" data-color="#FF00FF" style="background-color: #FF00FF;"></button>
+          <button class="color-preset" data-color="#00FFFF" style="background-color: #00FFFF;"></button>
+          <button class="color-preset" data-color="#FF8000" style="background-color: #FF8000;"></button>
+          <button class="color-preset" data-color="#FFFFFF" style="background-color: #FFFFFF;"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="control-section panel-section">
+      <h2>9x9 Panel Designer</h2>
+      <div class="panel-controls">
+        <div class="panel-main">
+          <div class="panel-sidebar">
+            <div class="tool-group">
+              <h3>Tools</h3>
+              <button id="tool-draw" class="tool-btn active" data-tool="draw">
+                <span class="tool-icon">🖌️</span>
+                Draw
+              </button>
+              <button id="tool-erase" class="tool-btn" data-tool="erase">
+                <span class="tool-icon">🧹</span>
+                Erase
+              </button>
+              <button id="tool-fill" class="tool-btn" data-tool="fill">
+                <span class="tool-icon">🪣</span>
+                Fill
+              </button>
+            </div>
+
+            <div class="tool-group">
+              <h3>Color</h3>
+              <input type="color" id="panel-color-picker" value="#ff0000">
+              <div class="quick-colors">
+                <div class="quick-color" style="background: #ff0000;" data-color="#ff0000"></div>
+                <div class="quick-color" style="background: #00ff00;" data-color="#00ff00"></div>
+                <div class="quick-color" style="background: #0000ff;" data-color="#0000ff"></div>
+                <div class="quick-color" style="background: #ffff00;" data-color="#ffff00"></div>
+                <div class="quick-color" style="background: #ff00ff;" data-color="#ff00ff"></div>
+                <div class="quick-color" style="background: #00ffff;" data-color="#00ffff"></div>
+                <div class="quick-color" style="background: #ff8000;" data-color="#ff8000"></div>
+                <div class="quick-color" style="background: #ffffff;" data-color="#ffffff"></div>
+              </div>
+            </div>
+
+            <div class="tool-group">
+              <h3>Patterns</h3>
+              <button class="pattern-btn" id="pattern-rainbow">🌈 Rainbow</button>
+              <button class="pattern-btn" id="pattern-gradient">🎨 Gradient</button>
+              <button class="pattern-btn" id="pattern-checker">⬛ Checkerboard</button>
+              <button class="pattern-btn" id="pattern-random">🎲 Random</button>
+            </div>
+
+            <div class="tool-group">
+              <h3>Actions</h3>
+              <button id="btn-clear-panels" class="action-btn">Clear All</button>
+              <button id="btn-apply-panels" class="action-btn apply-btn">▶️ Apply to Lights</button>
+            </div>
+          </div>
+
+          <div class="panel-canvas">
+            <div id="panel-grid" class="panel-grid"></div>
+            <div class="canvas-hint">Click and drag to draw • Right-click to erase</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="status-message"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
